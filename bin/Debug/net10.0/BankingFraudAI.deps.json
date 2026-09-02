@@ -1,0 +1,41 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "BankingFraudAI/1.0.0": {
+        "dependencies": {
+          "Neo4j.Driver": "6.3.0"
+        },
+        "runtime": {
+          "BankingFraudAI.dll": {}
+        }
+      },
+      "Neo4j.Driver/6.3.0": {
+        "runtime": {
+          "lib/net10.0/Neo4j.Driver.dll": {
+            "assemblyVersion": "6.3.11.0",
+            "fileVersion": "6.3.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "BankingFraudAI/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Neo4j.Driver/6.3.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-USPPWixK2RkGO+BVuPa4WAH1p0BZpp4d5iIukXEL7/muoYT4bjB62pVlAuQyaW/3PfC0JTDlehsjKwOVf+yQdg==",
+      "path": "neo4j.driver/6.3.0",
+      "hashPath": "neo4j.driver.6.3.0.nupkg.sha512"
+    }
+  }
+}
