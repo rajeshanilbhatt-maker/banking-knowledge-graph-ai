@@ -24,10 +24,9 @@ var neo4jUsername =
         "NEO4J_USERNAME")
     ?? "neo4j";
 
-// var neo4jPassword =Environment.GetEnvironmentVariable(
-//         "NEO4J_PASSWORD");
-
-        var neo4jPassword ="12345678";
+var neo4jPassword =Environment.GetEnvironmentVariable(
+        "NEO4J_PASSWORD");
+       
 
 if (string.IsNullOrWhiteSpace(
         neo4jPassword))
