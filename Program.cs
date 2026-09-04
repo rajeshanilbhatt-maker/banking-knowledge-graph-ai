@@ -7,7 +7,7 @@ Console.WriteLine(
     " Banking Knowledge Graph AI");
 
 Console.WriteLine(
-    " GraphRAG Investigation Prototype");
+    " Natural Language -> Cypher -> Neo4j");
 
 Console.WriteLine(
     "==========================================");
@@ -24,7 +24,10 @@ var neo4jUsername =
         "NEO4J_USERNAME")
     ?? "neo4j";
 
-var neo4jPassword ="NEO4J_PASSWORD";
+// var neo4jPassword =Environment.GetEnvironmentVariable(
+//         "NEO4J_PASSWORD");
+
+        var neo4jPassword ="12345678";
 
 if (string.IsNullOrWhiteSpace(
         neo4jPassword))
@@ -35,13 +38,7 @@ if (string.IsNullOrWhiteSpace(
     Console.WriteLine();
 
     Console.WriteLine(
-        "Set the environment variable before " +
-        "running the application.");
-
-    Console.WriteLine();
-
-    Console.WriteLine(
-        "Example:");
+        "Run:");
 
     Console.WriteLine(
         "export NEO4J_PASSWORD=\"your-password\"");
@@ -57,18 +54,12 @@ try
             neo4jUsername,
             neo4jPassword);
 
-    var embeddingService =
-        new EmbeddingService();
+    var cypherGenerator =
+        new CypherGenerationService();
 
-    var fraudInvestigationService =
-        new FraudInvestigationService(
+    var cypherExecutor =
+        new CypherExecutionService(
             neo4j);
-
-    var graphRagService =
-        new GraphRagService(
-            neo4j,
-            embeddingService,
-            fraudInvestigationService);
 
     Console.WriteLine(
         "Checking Neo4j connection...");
@@ -87,22 +78,10 @@ try
     Console.WriteLine();
 
     Console.WriteLine(
-        "Creating FraudDocument embedding...");
-
-    await graphRagService
-        .CreateDocumentEmbeddingAsync(
-            "DOC-FC8001-001");
-
-    Console.WriteLine(
-        "Document embedding created successfully.");
-
-    Console.WriteLine();
-
-    Console.WriteLine(
-        "Ollama embedding model: nomic-embed-text");
-
-    Console.WriteLine(
-        "Neo4j vector index: fraud_document_embeddings");
+        "LLM model: " +
+        (Environment.GetEnvironmentVariable(
+            "OLLAMA_LLM_MODEL")
+        ?? "llama3.2"));
 
     Console.WriteLine();
 
@@ -124,11 +103,11 @@ try
     Console.WriteLine();
 
     Console.WriteLine(
-        "Retrieving GraphRAG context...");
+        "Generating Cypher using LLaMA...");
 
-    var result =
-        await graphRagService
-            .RetrieveGraphRagContextAsync(
+    var cypher =
+        await cypherGenerator
+            .GenerateCypherAsync(
                 question);
 
     Console.WriteLine();
@@ -137,41 +116,23 @@ try
         "==========================================");
 
     Console.WriteLine(
-        " VECTOR SEARCH RESULTS");
+        " GENERATED CYPHER");
 
     Console.WriteLine(
         "==========================================");
 
-    if (result.Documents.Count == 0)
-    {
-        Console.WriteLine(
-            "No relevant documents found.");
-    }
+    Console.WriteLine();
 
-    foreach (var document in result.Documents)
-    {
-        Console.WriteLine();
+    Console.WriteLine(cypher);
 
-        Console.WriteLine(
-            $"Document : " +
-            $"{document["documentId"]}");
+    Console.WriteLine();
 
-        Console.WriteLine(
-            $"Title    : " +
-            $"{document["title"]}");
+    Console.WriteLine(
+        "Executing Cypher against Neo4j...");
 
-        Console.WriteLine(
-            $"Case     : " +
-            $"{document["caseId"]}");
-
-        Console.WriteLine(
-            $"Score    : " +
-            $"{document["score"]}");
-
-        Console.WriteLine(
-            $"Content  : " +
-            $"{document["content"]}");
-    }
+    var results =
+        await cypherExecutor
+            .ExecuteAsync(cypher);
 
     Console.WriteLine();
 
@@ -179,27 +140,28 @@ try
         "==========================================");
 
     Console.WriteLine(
-        " GRAPH EVIDENCE");
+        " NEO4J RESULTS");
 
     Console.WriteLine(
         "==========================================");
 
-    if (result.GraphEvidence.Count == 0)
+    if (results.Count == 0)
     {
         Console.WriteLine(
-            "No graph evidence found.");
+            "No records returned.");
     }
-
-    foreach (var evidence in
-             result.GraphEvidence)
+    else
     {
-        Console.WriteLine();
-
-        foreach (var item in evidence)
+        foreach (var row in results)
         {
-            Console.WriteLine(
-                $"{item.Key}: " +
-                $"{FormatNeo4jValue(item.Value)}");
+            Console.WriteLine();
+
+            foreach (var item in row)
+            {
+                Console.WriteLine(
+                    $"{item.Key}: " +
+                    $"{FormatNeo4jValue(item.Value)}");
+            }
         }
     }
 
@@ -209,7 +171,7 @@ try
         "==========================================");
 
     Console.WriteLine(
-        " GraphRAG retrieval completed.");
+        " Investigation completed.");
 
     Console.WriteLine(
         "==========================================");
@@ -219,32 +181,19 @@ catch (Exception ex)
     Console.WriteLine();
 
     Console.WriteLine(
-        "ERROR");
+        "==========================================");
 
     Console.WriteLine(
-        ex.Message);
+        " ERROR");
+
+    Console.WriteLine(
+        "==========================================");
 
     Console.WriteLine();
 
     Console.WriteLine(
-        "Check that:");
-
-    Console.WriteLine(
-        "1. Neo4j is running.");
-
-    Console.WriteLine(
-        "2. Ollama is running.");
-
-    Console.WriteLine(
-        "3. nomic-embed-text is installed.");
-
-    Console.WriteLine(
-        "4. The FraudDocument exists.");
-
-    Console.WriteLine(
-        "5. The Neo4j vector index exists.");
+        ex.Message);
 }
-
 
 static string FormatNeo4jValue(
     object? value)

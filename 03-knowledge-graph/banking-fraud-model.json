@@ -1,0 +1,380 @@
+{
+  "nodes": [
+    {
+      "id": "customer-1",
+      "labels": ["Customer"],
+      "properties": {
+        "customerId": "string | Unique customer identifier | KEY",
+        "name": "string | Customer full name"
+      },
+      "position": {
+        "x": 100,
+        "y": 350
+      },
+      "caption": "{customerId}",
+      "style": {}
+    },
+    {
+      "id": "customer-2",
+      "labels": ["Customer"],
+      "properties": {
+        "customerId": "string | Unique customer identifier | KEY",
+        "name": "string | Customer full name"
+      },
+      "position": {
+        "x": 100,
+        "y": 700
+      },
+      "caption": "{customerId}",
+      "style": {}
+    },
+    {
+      "id": "address",
+      "labels": ["Address"],
+      "properties": {
+        "addressId": "string | Unique address identifier | KEY"
+      },
+      "position": {
+        "x": 350,
+        "y": 650
+      },
+      "caption": "{addressId}",
+      "style": {}
+    },
+    {
+      "id": "kyc",
+      "labels": ["KYC"],
+      "properties": {
+        "verificationStatus": "string | KYC verification status"
+      },
+      "position": {
+        "x": 350,
+        "y": 800
+      },
+      "caption": "{verificationStatus}",
+      "style": {}
+    },
+    {
+      "id": "account-1",
+      "labels": ["Account"],
+      "properties": {
+        "accountId": "string | Unique account identifier | KEY"
+      },
+      "position": {
+        "x": 400,
+        "y": 350
+      },
+      "caption": "{accountId}",
+      "style": {}
+    },
+    {
+      "id": "account-2",
+      "labels": ["Account"],
+      "properties": {
+        "accountId": "string | Unique account identifier | KEY"
+      },
+      "position": {
+        "x": 400,
+        "y": 700
+      },
+      "caption": "{accountId}",
+      "style": {}
+    },
+    {
+      "id": "transaction",
+      "labels": ["Transaction"],
+      "properties": {
+        "transactionId": "string | Unique transaction identifier | KEY"
+      },
+      "position": {
+        "x": 700,
+        "y": 350
+      },
+      "caption": "{transactionId}",
+      "style": {}
+    },
+    {
+      "id": "beneficiary",
+      "labels": ["Beneficiary"],
+      "properties": {
+        "beneficiaryId": "string | Unique beneficiary identifier | KEY"
+      },
+      "position": {
+        "x": 950,
+        "y": 350
+      },
+      "caption": "{beneficiaryId}",
+      "style": {}
+    },
+    {
+      "id": "account-3",
+      "labels": ["Account"],
+      "properties": {
+        "accountId": "string | Unique account identifier | KEY"
+      },
+      "position": {
+        "x": 1200,
+        "y": 350
+      },
+      "caption": "{accountId}",
+      "style": {}
+    },
+    {
+      "id": "device",
+      "labels": ["Device"],
+      "properties": {
+        "deviceId": "string | Unique device identifier | KEY"
+      },
+      "position": {
+        "x": 400,
+        "y": 100
+      },
+      "caption": "{deviceId}",
+      "style": {}
+    },
+    {
+      "id": "login-session",
+      "labels": ["LoginSession"],
+      "properties": {
+        "sessionId": "string | Unique login session identifier | KEY"
+      },
+      "position": {
+        "x": 700,
+        "y": 100
+      },
+      "caption": "{sessionId}",
+      "style": {}
+    },
+    {
+      "id": "fraud-alert",
+      "labels": ["FraudAlert"],
+      "properties": {
+        "alertId": "string | Unique fraud alert identifier | KEY"
+      },
+      "position": {
+        "x": 950,
+        "y": 100
+      },
+      "caption": "{alertId}",
+      "style": {}
+    },
+    {
+      "id": "fraud-case",
+      "labels": ["FraudCase"],
+      "properties": {
+        "caseId": "string | Unique fraud case identifier | KEY"
+      },
+      "position": {
+        "x": 1200,
+        "y": 100
+      },
+      "caption": "{caseId}",
+      "style": {}
+    },
+    {
+      "id": "regulation",
+      "labels": ["Regulation"],
+      "properties": {
+        "regulationId": "string | Unique regulation identifier | KEY"
+      },
+      "position": {
+        "x": 700,
+        "y": 800
+      },
+      "caption": "{regulationId}",
+      "style": {}
+    },
+    {
+      "id": "regulatory-document",
+      "labels": ["RegulatoryDocument"],
+      "properties": {
+        "documentId": "string | Unique regulatory document identifier | KEY"
+      },
+      "position": {
+        "x": 1000,
+        "y": 800
+      },
+      "caption": "{documentId}",
+      "style": {}
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rel-1",
+      "fromId": "customer-1",
+      "toId": "account-1",
+      "type": "OWNS",
+      "properties": {},
+      "style": {}
+    },
+    {
+      "id": "rel-2",
+      "fromId": "customer-1",
+      "toId": "account-3",
+      "type": "OWNS",
+      "properties": {},
+      "style": {}
+    },
+    {
+      "id": "rel-3",
+      "fromId": "customer-2",
+      "toId": "account-2",
+      "type": "OWNS",
+      "properties": {},
+      "style": {}
+    },
+    {
+      "id": "rel-4",
+      "fromId": "customer-1",
+      "toId": "address",
+      "type": "HAS_ADDRESS",
+      "properties": {},
+      "style": {}
+    },
+    {
+      "id": "rel-5",
+      "fromId": "customer-2",
+      "toId": "address",
+      "type": "HAS_ADDRESS",
+      "properties": {},
+      "style": {}
+    },
+    {
+      "id": "rel-6",
+      "fromId": "customer-1",
+      "toId": "kyc",
+      "type": "HAS_KYC",
+      "properties": {},
+      "style": {}
+    },
+    {
+      "id": "rel-7",
+      "fromId": "customer-2",
+      "toId": "kyc",
+      "type": "HAS_KYC",
+      "properties": {},
+      "style": {}
+    },
+    {
+      "id": "rel-8",
+      "fromId": "customer-1",
+      "toId": "device",
+      "type": "USES",
+      "properties": {},
+      "style": {}
+    },
+    {
+      "id": "rel-9",
+      "fromId": "customer-2",
+      "toId": "device",
+      "type": "USES",
+      "properties": {},
+      "style": {}
+    },
+    {
+      "id": "rel-10",
+      "fromId": "customer-1",
+      "toId": "login-session",
+      "type": "HAS_SESSION",
+      "properties": {},
+      "style": {}
+    },
+    {
+      "id": "rel-11",
+      "fromId": "customer-2",
+      "toId": "login-session",
+      "type": "HAS_SESSION",
+      "properties": {},
+      "style": {}
+    },
+    {
+      "id": "rel-12",
+      "fromId": "customer-1",
+      "toId": "beneficiary",
+      "type": "HAS_BENEFICIARY",
+      "properties": {},
+      "style": {}
+    },
+    {
+      "id": "rel-13",
+      "fromId": "customer-2",
+      "toId": "beneficiary",
+      "type": "HAS_BENEFICIARY",
+      "properties": {},
+      "style": {}
+    },
+    {
+      "id": "rel-14",
+      "fromId": "account-1",
+      "toId": "transaction",
+      "type": "HAS_TRANSACTION",
+      "properties": {},
+      "style": {}
+    },
+    {
+      "id": "rel-15",
+      "fromId": "transaction",
+      "toId": "beneficiary",
+      "type": "TO",
+      "properties": {},
+      "style": {}
+    },
+    {
+      "id": "rel-16",
+      "fromId": "beneficiary",
+      "toId": "account-2",
+      "type": "POINTS_TO",
+      "properties": {},
+      "style": {}
+    },
+    {
+      "id": "rel-17",
+      "fromId": "device",
+      "toId": "login-session",
+      "type": "HAS_SESSION",
+      "properties": {},
+      "style": {}
+    },
+    {
+      "id": "rel-18",
+      "fromId": "fraud-case",
+      "toId": "fraud-alert",
+      "type": "HAS_ALERT",
+      "properties": {},
+      "style": {}
+    },
+    {
+      "id": "rel-19",
+      "fromId": "fraud-alert",
+      "toId": "transaction",
+      "type": "FOR_TRANSACTION",
+      "properties": {},
+      "style": {}
+    },
+    {
+      "id": "rel-20",
+      "fromId": "fraud-alert",
+      "toId": "device",
+      "type": "INVOLVES_DEVICE",
+      "properties": {},
+      "style": {}
+    },
+    {
+      "id": "rel-21",
+      "fromId": "fraud-alert",
+      "toId": "login-session",
+      "type": "INVOLVES_LOGIN_SESSION",
+      "properties": {},
+      "style": {}
+    },
+    {
+      "id": "rel-22",
+      "fromId": "regulation",
+      "toId": "regulatory-document",
+      "type": "DOCUMENTED_BY",
+      "properties": {},
+      "style": {}
+    }
+  ],
+  "style": {}
+}
