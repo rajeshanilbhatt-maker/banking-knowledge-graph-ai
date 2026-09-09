@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BankingFraudAI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6ae85128b558a196fcb9755a4b96d41a01e23107")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5d0b66a533a9e9a407bf4ff9017be1d9c9e48f5f")]
 [assembly: System.Reflection.AssemblyProductAttribute("BankingFraudAI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BankingFraudAI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
